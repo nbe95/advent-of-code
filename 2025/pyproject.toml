@@ -36,7 +36,6 @@ lint.composite = [
     "pylint ./{args}"
 ]
 test = "pytest"
-input = "./fetch-input.sh {args}"
 
 [tool.black]
 line-length = 100
