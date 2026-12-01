@@ -3,16 +3,21 @@
 import math
 import sys
 
-from count import count_most_often
+from count import count_least_common, count_most_common
 
 
 def main() -> int:
     with open(sys.path[0] + "/input.txt", "r") as handle:
         numbers: list[int] = [int(line) for line in handle.readlines()]
-
-        most_often = count_most_often(numbers, 3)
         print(f"Read {len(numbers)} numbers.")
+
+        most_often = count_most_common(numbers, 3)
         print(f"IDs appearing most often: {most_often}. Their product is {math.prod(most_often)}.")
+
+        least_common = count_least_common(numbers, 3)
+        print(
+            f"IDs appearing least often: {least_common}. Their product is {math.prod(least_common)}."
+        )
 
     return 0
 
