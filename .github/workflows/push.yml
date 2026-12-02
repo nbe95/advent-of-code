@@ -1,4 +1,3 @@
-
 name: Unit tests
 
 on:
@@ -21,16 +20,22 @@ jobs:
       - name: Setup pdm
         uses: pdm-project/setup-pdm@v4
 
-      - name: Install dependencies
-        run: pdm install
-
-      - name: Run tests
-        run: pdm run pytest --junitxml=report.xml
+      - name: Run tests for each year
+        run: |
+          for year_dir in */; do
+            if [ -f "$year_dir/pyproject.toml" ]; then
+              echo "Installing and testing $year_dir..."
+              cd "$year_dir"
+              pdm install
+              pdm run pytest --junitxml="../report-${year_dir%/}.xml"
+              cd ..
+            fi
+          done
 
       - name: Test Report
         uses: dorny/test-reporter@v1
         if: ${{ !cancelled() }}       # run this step even if previous step failed
         with:
           name: pytest test results
-          path: report.xml
+          path: report-*.xml
           reporter: java-junit
