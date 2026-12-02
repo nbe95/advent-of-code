@@ -1,0 +1,16 @@
+{
+  "folders": [
+    {
+      "path": "2025",
+      "name": "AoC 2025"
+    },
+    {
+      "path": "2026",
+      "name": "AoC 2026"
+    }
+  ],
+  "settings": {
+    "python.testing.pytestArgs": ["${workspaceFolder}"],
+    "python.testing.pytestEnabled": true
+  }
+}
