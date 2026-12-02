@@ -11,13 +11,11 @@ def main() -> int:
         numbers: list[int] = [int(line) for line in handle.readlines()]
         print(f"Read {len(numbers)} numbers.")
 
-        most_often = count_most_common(numbers, 3)
-        print(f"IDs appearing most often: {most_often}. Their product is {math.prod(most_often)}.")
+        most = count_most_common(numbers, 3)
+        print(f"IDs appearing most often: {most}. Their product is {math.prod(most)}.")
 
-        least_common = count_least_common(numbers, 3)
-        print(
-            f"IDs appearing least often: {least_common}. Their product is {math.prod(least_common)}."
-        )
+        least = count_least_common(numbers, 3)
+        print(f"IDs appearing least often: {least}. Their product is {math.prod(least)}.")
 
     return 0
 
