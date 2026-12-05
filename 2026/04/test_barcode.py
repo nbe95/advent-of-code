@@ -16,12 +16,21 @@ def test_instruction_matching() -> None:
     assert Barcode("???").check_instr("r") == True
 
 
-def test_get_shortest_instruction() -> None:
-    assert Barcode("rgbrgbrgbr").get_len_of_shortest_instr() == 3
-    assert Barcode("?rv").get_len_of_shortest_instr() == 2
-    assert Barcode("o??v???y").get_len_of_shortest_instr() == 5
-    assert Barcode("??bg?v??").get_len_of_shortest_instr() == 4
-    assert Barcode("??b?????").get_len_of_shortest_instr() == 1
+def test_get_min_length() -> None:
+    assert Barcode("rgbrgbrgbr").get_min_instr_length() == 3
+    assert Barcode("?rv").get_min_instr_length() == 2
+    assert Barcode("o??v???y").get_min_instr_length() == 5
+    assert Barcode("??bg?v??").get_min_instr_length() == 4
+    assert Barcode("??b?????").get_min_instr_length() == 1
 
     with pytest.raises(ValueError):
-        assert Barcode("xxx").get_len_of_shortest_instr()
+        assert Barcode("xxx").get_min_instr_length()
+
+
+def test_with_damn_long_code() -> None:
+    assert (
+        Barcode(
+            "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r"
+        ).get_min_instr_length_for_long_code()
+        == 16
+    )
