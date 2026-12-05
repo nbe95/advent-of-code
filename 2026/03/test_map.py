@@ -127,3 +127,81 @@ def test_count_squares() -> None:
 
     assert map3a.count_squares() == 5
     assert map3b.count_squares() == 30
+
+
+map4a = TreeMap.from_lines("""\
+#...#
+.....
+.....
+.....
+#...#""".split())
+
+map4b = TreeMap.from_lines("""\
+.#...
+....#
+.....
+#....
+...#.""".split())
+
+map4c = TreeMap.from_lines("""\
+..#..
+.....
+#...#
+.....
+..#..""".split())
+
+map4d = TreeMap.from_lines("""\
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....""".split())
+
+map5a = TreeMap.from_lines("""\
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#""".split())
+
+map5b = TreeMap.from_lines("""\
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..""".split())
+
+map6a = TreeMap.from_lines("""\
+#.###
+.##.#
+##.##
+.#.#.
+.##.#""".split())
+
+map6b = TreeMap.from_lines("""\
+#######
+#######
+#######
+#######
+#######
+#######
+#######""".split())
+
+
+def test_count_rotated_squares() -> None:
+    assert map4a.count_rotated_squares() == 1
+    assert map4b.count_rotated_squares() == 1
+    assert map4c.count_rotated_squares() == 1
+    assert map4d.count_rotated_squares() == 1
+
+    assert map5a.count_rotated_squares() == 6
+    assert map5b.count_rotated_squares() == 6
+
+    assert map6a.count_rotated_squares() == 5
+    assert map6b.count_rotated_squares() == 196

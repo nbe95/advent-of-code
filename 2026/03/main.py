@@ -13,6 +13,9 @@ def main() -> int:
         squares: int = map.count_squares()
         print(f"Map contains {squares} squares of trees.")
 
+        rotated: int = map.count_rotated_squares()
+        print(f"Map contains {rotated} rotated squares of trees.")
+
     return 0
 
 
