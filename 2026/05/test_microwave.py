@@ -1,4 +1,6 @@
-from microwave import FancyMicrowave, get_possible_numbers, parse_buttons
+from microwave import FancyMicrowave
+
+buttons: set[str] = {"9", "*9", "/2", "1->9", "oct", "bksp"}
 
 
 def test_button_input() -> None:
@@ -22,8 +24,13 @@ def test_button_input() -> None:
     assert FancyMicrowave(26).press("bksp", 3).value == 0
 
 
+def test_max_value() -> None:
+    assert FancyMicrowave(4096).press("*2").value == 8192
+    assert FancyMicrowave(4096).press("*2", 2).value == 8192
+
+
 def test_button_parsing() -> None:
-    assert parse_buttons("[9] [*9] [/2] [1->9] [oct] [bksp]") == {
+    assert FancyMicrowave.parse_buttons("[9] [*9] [/2] [1->9] [oct] [bksp]") == {
         "9",
         "*9",
         "/2",
@@ -34,8 +41,7 @@ def test_button_parsing() -> None:
 
 
 def test_possible_numbers() -> None:
-    buttons: set[str] = {"9", "*9", "/2", "1->9", "oct", "bksp"}
-    assert get_possible_numbers(buttons, 3) == {
+    assert FancyMicrowave.get_possible_numbers(buttons, 3) == {
         0,
         1,
         2,
@@ -59,3 +65,7 @@ def test_possible_numbers() -> None:
         891,
         999,
     }
+
+
+def test_all_possible_numbers() -> None:
+    assert sum(FancyMicrowave.get_all_possible_numbers(buttons)) == 35332647

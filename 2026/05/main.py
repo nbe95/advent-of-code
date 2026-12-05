@@ -2,18 +2,24 @@
 
 import sys
 
-from microwave import get_possible_numbers, parse_buttons
+from microwave import FancyMicrowave
 
 
 def main() -> int:
     with open(sys.path[0] + "/input.txt", "r") as handle:
-        buttons: set[str] = parse_buttons(handle.readline())
+        buttons: set[str] = FancyMicrowave.parse_buttons(handle.readline())
         print(f"Read input buttons: {buttons}")
 
-        possible: set[int] = get_possible_numbers(buttons, 3)
+        possible_with_3: set[int] = FancyMicrowave.get_possible_numbers(buttons, 3)
         print(
-            f"There are {len(possible)} possible numbers with 3 button presses. "
-            f"Their sum ist {sum(possible)}"
+            f"There are {len(possible_with_3)} possible numbers with 3 button presses. "
+            f"Their sum ist {sum(possible_with_3)}"
+        )
+
+        possible_with_any: set[int] = FancyMicrowave.get_all_possible_numbers(buttons)
+        print(
+            f"There are {len(possible_with_any)} possible numbers using any button presses. "
+            f"Their sum ist {sum(possible_with_any)}"
         )
 
     return 0
