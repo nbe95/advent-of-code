@@ -57,30 +57,30 @@ class FancyMicrowave:
     def parse_buttons(line: str) -> set[str]:
         return {b[1:-1] for b in line.split() if b}
 
-    @staticmethod
-    def get_possible_numbers(buttons: set[str], presses: int) -> set[int]:
-        results: set[int] = set()
 
-        # None = no button press
-        for permutation in product(buttons.union((None,)), repeat=presses):
-            m = FancyMicrowave()
-            for button in permutation:
-                if button:
-                    m.press(button)
-            results.add(m.value)
+def get_possible_numbers(buttons: set[str], presses: int) -> set[int]:
+    results: set[int] = set()
 
-        return results
+    # None = no button press
+    for permutation in product(buttons.union((None,)), repeat=presses):
+        m = FancyMicrowave()
+        for button in permutation:
+            if button:
+                m.press(button)
+        results.add(m.value)
 
-    @staticmethod
-    def get_all_possible_numbers(buttons: set[str], start: int = 0) -> set[int]:
-        results: set[int] = {start}
-        numbers_to_check: list[int] = [start]
+    return results
 
-        while numbers_to_check:
-            number: int = numbers_to_check.pop()
-            for next_button in buttons:
-                value: int = FancyMicrowave(number).press(next_button).value
-                if value not in results:
-                    results.add(value)
-                    numbers_to_check.append(value)
-        return results
+
+def get_all_possible_numbers(buttons: set[str], start: int = 0) -> set[int]:
+    results: set[int] = {start}
+    numbers_to_check: list[int] = [start]
+
+    while numbers_to_check:
+        number: int = numbers_to_check.pop()
+        for next_button in buttons:
+            value: int = FancyMicrowave(number).press(next_button).value
+            if value not in results:
+                results.add(value)
+                numbers_to_check.append(value)
+    return results

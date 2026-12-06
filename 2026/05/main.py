@@ -2,7 +2,7 @@
 
 import sys
 
-from microwave import FancyMicrowave
+from microwave import FancyMicrowave, get_all_possible_numbers, get_possible_numbers
 
 
 def main() -> int:
@@ -10,13 +10,13 @@ def main() -> int:
         buttons: set[str] = FancyMicrowave.parse_buttons(handle.readline())
         print(f"Read input buttons: {buttons}")
 
-        possible_with_3: set[int] = FancyMicrowave.get_possible_numbers(buttons, 3)
+        possible_with_3: set[int] = get_possible_numbers(buttons, 3)
         print(
             f"There are {len(possible_with_3)} possible numbers with 3 button presses. "
             f"Their sum ist {sum(possible_with_3)}"
         )
 
-        possible_with_any: set[int] = FancyMicrowave.get_all_possible_numbers(buttons)
+        possible_with_any: set[int] = get_all_possible_numbers(buttons)
         print(
             f"There are {len(possible_with_any)} possible numbers using any button presses. "
             f"Their sum ist {sum(possible_with_any)}"
