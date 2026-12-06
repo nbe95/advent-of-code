@@ -51,6 +51,8 @@ disable = [
     "missing-function-docstring",
     "unspecified-encoding",
     "invalid-name",
-    "import-error"
+    "import-error",
+    "cell-var-from-loop",
+    "redefined-outer-name"
 ]
 ignore-paths = '.venv/'

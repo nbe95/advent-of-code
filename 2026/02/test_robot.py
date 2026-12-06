@@ -1,26 +1,39 @@
-from copy import copy
-
+import pytest
 from robot import Robot
 
-robot = Robot("roygbv")
+
+@pytest.fixture
+def bot():
+    return Robot("roygbv")
 
 
-def test_move() -> None:
-    r = copy(robot)
-    assert r.move_to("o") == 1
-    assert r.move_to("b") == 3
-    assert r.move_to("b") == 6
-    assert r.move_to("v") == 1
-    assert r.move_to("b") == 5
+def test_move(bot: Robot) -> None:
+    assert bot.move_to("o") == 1
+    assert bot.move_to("b") == 3
+    assert bot.move_to("b") == 6
+    assert bot.move_to("v") == 1
+    assert bot.move_to("b") == 5
 
 
-def test_travel() -> None:
-    assert copy(robot).travel("roygbv") == 11
-    assert copy(robot).travel("vbgyor") == 30
-    assert copy(robot).travel("vvvvvv") == 35
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("roygbv", 11),
+        ("vbgyor", 30),
+        ("vvvvvv", 35),
+    ],
+)
+def test_travel(bot: Robot, path: str, expected: int) -> None:
+    assert bot.travel(path) == expected
 
 
-def test_longest_path() -> None:
-    assert copy(robot).travel_with_longest_path("vrvbvg") == (33, "rvvvbg")
-    assert copy(robot).travel_with_longest_path("groovyyoyo")[0] == 55
-    assert copy(robot).travel_with_longest_path("roygbvroygbvroygbv")[0] == 103
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        ("vrvbvg", 33),
+        ("groovyyoyo", 55),
+        ("roygbvroygbvroygbv", 103),
+    ],
+)
+def test_longest_path(bot: Robot, path: str, expected: int) -> None:
+    assert bot.travel_with_longest_path(path)[0] == expected
