@@ -13,7 +13,7 @@ class Barcode:
             raise ValueError("Instruction is longer than barcode to match.")
 
         expanded: str = self._expand_instr(instruction)
-        for index in range(len(self.code)):
+        for index, _ in enumerate(self.code):
             if self.code[index] == "?":
                 continue
             if self.code[index] != expanded[index]:

@@ -2,29 +2,43 @@ import pytest
 from barcode import Barcode
 
 
-def test_instruction_matching() -> None:
-    assert Barcode("rgbrgbrgbr").check_instr("") == False
-    assert Barcode("rgbrgbrgbr").check_instr("r") == False
-    assert Barcode("rgbrgbrgbr").check_instr("foobar") == False
-    assert Barcode("rgbrgbrgbr").check_instr("rgbrgbrgbr") == True
-    assert Barcode("rgbrgbrgbr").check_instr("rgb") == True
+@pytest.mark.parametrize(
+    ("code", "instr", "expected"),
+    [
+        ("rgbrgbrgbr", "", False),
+        ("rgbrgbrgbr", "r", False),
+        ("rgbrgbrgbr", "foobar", False),
+        ("rgbrgbrgbr", "rgbrgbrgbr", True),
+        ("rgbrgbrgbr", "rgb", True),
+        ("?rv", "vr", True),
+        ("o??v???y", "ovyvo", True),
+        ("??bg?v??", "bvbg", True),
+        ("??b?????", "b", True),
+        ("???", "r", True),
+    ],
+)
+def test_check_instr(code: str, instr: str, expected: bool) -> None:
+    assert Barcode(code).check_instr(instr) is expected
 
-    assert Barcode("?rv").check_instr("vr") == True
-    assert Barcode("o??v???y").check_instr("ovyvo") == True
-    assert Barcode("??bg?v??").check_instr("bvbg") == True
-    assert Barcode("??b?????").check_instr("b") == True
-    assert Barcode("???").check_instr("r") == True
+
+@pytest.mark.parametrize(
+    ("code", "expected"),
+    [
+        ("rgbrgbrgbr", 3),
+        ("?rv", 2),
+        ("o??v???y", 5),
+        ("??bg?v??", 4),
+        ("??b?????", 1),
+    ],
+)
+def test_get_min_length(code: str, expected: int) -> None:
+    assert Barcode(code).get_min_instr_length() == expected
 
 
-def test_get_min_length() -> None:
-    assert Barcode("rgbrgbrgbr").get_min_instr_length() == 3
-    assert Barcode("?rv").get_min_instr_length() == 2
-    assert Barcode("o??v???y").get_min_instr_length() == 5
-    assert Barcode("??bg?v??").get_min_instr_length() == 4
-    assert Barcode("??b?????").get_min_instr_length() == 1
-
+def test_get_min_length_invalid_code() -> None:
+    barcode = Barcode("xxx")
     with pytest.raises(ValueError):
-        assert Barcode("xxx").get_min_instr_length()
+        barcode.get_min_instr_length()
 
 
 def test_with_damn_long_code() -> None:
