@@ -3,7 +3,7 @@ name = "advent-of-code-2026"
 authors = [
     {name = "Niklas Bettgen",email = "niklas@bettgen.de"},
 ]
-dependencies = ["networkx>=3.6.1"]
+dependencies = ["networkx>=3.6.1", "numpy>=2.4.6"]
 requires-python = "==3.11.*"
 readme = "README.md"
 license = {text = "MIT"}
