@@ -7,7 +7,7 @@ MAPS_DIR = Path(__file__).parent / "maps"
 
 
 def load_map(name: str) -> TreeMap:
-    return TreeMap.from_lines((MAPS_DIR / f"{name}.txt").read_text().split())
+    return TreeMap.from_lines((MAPS_DIR / f"{name}.txt").read_text().splitlines())
 
 
 @pytest.mark.parametrize(

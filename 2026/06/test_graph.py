@@ -11,7 +11,7 @@ def grid():
 5-7,6,2
 9-2,4
 3-1
-8-3""".split())
+8-3""".splitlines())
 
 
 def test_input_parsing(grid: LightGraph) -> None:
