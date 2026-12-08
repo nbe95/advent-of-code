@@ -11,7 +11,7 @@ def main() -> int:
         print(f"Password generated from seed, start and length is: {password.generate()}")
 
         password.start += 100000000000000
-        print(f"With altered start, the password is: {password.generate()}")
+        print(f"With huge start parameter, the password is: {password.generate_by_backtracking()}")
 
     return 0
 

@@ -16,3 +16,8 @@ def test_parse_input(password: Password) -> None:
 
 def test_password_generation(password: Password) -> None:
     assert password.generate() == "dceacbed"
+
+
+def test_password_generation_for_huge_start() -> None:
+    password = Password("abcde", 100000000000060, 8)
+    assert password.generate_by_backtracking() == "edebcaac"
