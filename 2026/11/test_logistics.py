@@ -1,5 +1,5 @@
 import pytest
-from logistics import run_instructions
+from logistics import backtrack_inputs, run_instructions
 
 
 @pytest.fixture
@@ -19,5 +19,9 @@ acc = 4769 - acc if acc < 2385
 acc = acc + -359""".splitlines()
 
 
-def test_get_location(instructions: list[str]) -> None:
+def test_forward(instructions: list[str]) -> None:
     assert run_instructions(2026, instructions) == 3545
+
+
+def test_backward(instructions: list[str]) -> None:
+    assert backtrack_inputs(2026, instructions) == 40
