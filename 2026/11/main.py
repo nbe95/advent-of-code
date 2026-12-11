@@ -2,7 +2,7 @@
 
 import sys
 
-from logistics import run_instructions
+from logistics import backtrack_inputs, run_instructions
 
 
 def main() -> int:
@@ -12,6 +12,9 @@ def main() -> int:
 
         location: int = run_instructions(2026, instructions)
         print(f"Item 2026 is at location {location}.")
+
+        num_locations: int = backtrack_inputs(2026, instructions)
+        print(f"Item 2026 can be reached from exactly {num_locations} locations.")
 
     return 0
 
