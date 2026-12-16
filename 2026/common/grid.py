@@ -5,7 +5,7 @@ T = TypeVar("T")
 
 
 class Grid(Generic[T]):
-    """Generic class to support different kinds of grids.
+    """Generic class to support different kinds of cell grids consisting of one char/number each.
 
     Usage:
         str_grid: Grid[str] = Grid("abc\ndef")
