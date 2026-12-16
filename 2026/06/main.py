@@ -3,7 +3,7 @@
 import sys
 
 from graph import LightGraph
-from grid import LightGrid
+from light_grid import LightGrid
 
 
 def main() -> int:

@@ -1,5 +1,5 @@
 import pytest
-from grid import LightGrid
+from light_grid import LightGrid
 
 FIXED = {1: (11, 20), 2: (10, 22), 3: (12, 20)}
 

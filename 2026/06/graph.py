@@ -1,5 +1,5 @@
 import networkx as nx
-from grid import LightGrid
+from light_grid import LightGrid
 
 
 class LightGraph:
