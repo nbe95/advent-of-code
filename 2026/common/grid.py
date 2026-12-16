@@ -33,6 +33,11 @@ class Grid(Generic[T]):
     def in_bounds(self, x: int, y: int) -> bool:
         return 0 <= x < self.width and 0 <= y < self.height
 
+    def __eq__(self, other: object) -> bool:
+        if not isinstance(other, Grid):
+            return NotImplemented
+        return self._grid == other._grid
+
     def get(self, x: int, y: int, fallback: T | None = None) -> T | None:
         if not self.in_bounds(x, y):
             return fallback

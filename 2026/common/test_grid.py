@@ -43,6 +43,11 @@ def test_in_bounds(grid: Grid[str]) -> None:
     assert not grid.in_bounds(0, -1)
 
 
+def test_equal_grids_are_equal() -> None:
+    assert Grid.from_str("abc\ndef") == Grid.from_str("abc\ndef")
+    assert Grid.from_str("abc\ndef") != Grid.from_str("abc\ndeg")
+
+
 def test_get_inside_bounds(grid: Grid[str]) -> None:
     assert grid.get(1, 0) == "b"
 
