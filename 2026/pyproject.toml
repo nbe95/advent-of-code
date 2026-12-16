@@ -23,7 +23,6 @@ dev = [
 distribution = false
 
 [tool.pdm.scripts]
-day = "python ./{args}/main.py"
 format.composite = [
     "isort .",
     "black ."
@@ -32,7 +31,14 @@ lint.composite = [
     "flake8 ./{args}",
     "pylint ./{args}"
 ]
-test = "pytest"
+
+[tool.pdm.scripts.test]
+cmd = "pytest"
+env = { PYTHONPATH = "." }
+
+[tool.pdm.scripts.day]
+cmd = "python ./{args}/main.py"
+env = { PYTHONPATH = "." }
 
 [tool.black]
 line-length = 100
