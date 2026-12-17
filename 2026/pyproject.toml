@@ -62,3 +62,6 @@ disable = [
     "redefined-outer-name"
 ]
 ignore-paths = '.venv/'
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

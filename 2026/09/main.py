@@ -15,10 +15,13 @@ def main() -> int:
         mb.solve_by_deduction()
 
         damaged = mb.count(".")
-        print(f"After solving by deduction, the board is left with {damaged} damaged traces.")
-
         print_time: int = mb.calc_print_time()
+        print(f"After solving by deduction, the board is left with {damaged} damaged traces.")
         print(f"Total printing time for this board is {print_time} ms.")
+
+        mb.solve_all()
+        print_time = mb.calc_print_time()
+        print(f"After solving all cells, the board's total printing time is {print_time} ms.")
 
     return 0
 
