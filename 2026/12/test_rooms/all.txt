@@ -56,3 +56,33 @@ Room "2":
 ..#..
 ##..#
 ##.##
+
+
+Room "x":
+
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+
+#####
+#...#
+#...#
+#...#
+#####
+
+
+Room "y":
+
+xxxxx
+xxxxx
+yyyyy
+xxxxx
+xxxxx
+
+#####
+#...#
+..#..
+#####
+#####

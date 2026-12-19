@@ -1,0 +1,13 @@
+Room "y":
+
+xxxxx
+xxxxx
+yyyyy
+xxxxx
+xxxxx
+
+#####
+#...#
+..#..
+#####
+#####
