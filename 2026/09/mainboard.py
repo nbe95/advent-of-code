@@ -2,6 +2,7 @@ from collections import deque
 from copy import deepcopy
 from dataclasses import dataclass
 
+from common.constants import DIRECTIONS, OPPOSING_DIRECTIONS
 from common.grid import Grid
 
 
@@ -73,13 +74,6 @@ class Mainboard(Grid[str]):
             "L": "tr",
             "J": "tl",
         }
-        directions: dict[str, tuple[int, int]] = {
-            "t": (0, -1),
-            "b": (0, 1),
-            "r": (1, 0),
-            "l": (-1, 0),
-        }
-        opposing: dict[str, str] = {"t": "b", "b": "t", "r": "l", "l": "r"}
 
         # Fetch traces to check and create a stack of already visited ones
         traces: list[tuple[int, int]] = [(x, y) for x, y, cell in iter(self) if cell in openings]
@@ -96,12 +90,15 @@ class Mainboard(Grid[str]):
 
                 # Check each trace in each direction
                 for direction in openings[self[x, y]]:
-                    delta_x, delta_y = directions[direction]
+                    delta_x, delta_y = DIRECTIONS[direction]
                     nx, ny = x + delta_x, y + delta_y
 
                     # Add direct neighbor to stack and queue to check
                     neighbor = self.get(nx, ny)
-                    if neighbor not in openings or opposing[direction] not in openings[neighbor]:
+                    if (
+                        neighbor not in openings
+                        or OPPOSING_DIRECTIONS[direction] not in openings[neighbor]
+                    ):
                         closed_loop = False
                     elif (nx, ny) not in stack:
                         stack.add((nx, ny))

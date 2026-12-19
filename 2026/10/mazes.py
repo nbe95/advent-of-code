@@ -1,10 +1,8 @@
 import heapq
 from collections import deque
 
+from common.constants import DIRECTIONS, INFINITY
 from common.grid import Grid
-
-DIRECTIONS = ((1, 0), (-1, 0), (0, 1), (0, -1))
-INFINITY = float("inf")
 
 
 class Maze(Grid[str]):
