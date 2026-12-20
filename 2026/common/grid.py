@@ -1,5 +1,5 @@
 from collections.abc import Callable
-from typing import Generic, Iterator, TypeVar
+from typing import Generic, Iterator, Self, TypeVar, cast
 
 T = TypeVar("T")
 
@@ -16,7 +16,7 @@ class Grid(Generic[T]):
         self._grid = rows
 
     @classmethod
-    def from_str(cls, text: str, parse: Callable[[str], T] = str) -> "Grid[T]":
+    def from_str(cls, text: str, parse: Callable[[str], T] = cast(Callable[[str], T], str)) -> Self:
         return cls([[parse(char) for char in line] for line in text.splitlines()])
 
     def __str__(self) -> str:
@@ -70,11 +70,11 @@ class Grid(Generic[T]):
     def find_all(self, target: T) -> Iterator[tuple[int, int]]:
         return ((x, y) for x, y, value in self.cells() if value == target)
 
-    def flip_horizontal(self) -> "Grid[T]":
+    def flip_horizontal(self) -> Self:
         return type(self)([row[::-1] for row in self._grid])
 
-    def flip_vertical(self) -> "Grid[T]":
+    def flip_vertical(self) -> Self:
         return type(self)([row[:] for row in reversed(self._grid)])
 
-    def rotate_cw(self) -> "Grid[T]":
+    def rotate_cw(self) -> Self:
         return type(self)([list(col) for col in zip(*self._grid[::-1])])

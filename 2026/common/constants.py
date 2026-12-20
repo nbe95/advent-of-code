@@ -15,5 +15,21 @@ OPPOSING_DIRECTIONS: dict[str, str] = {
     "l": "r"
 }
 
+
+# ASCII fun
+BORDERS: dict[frozenset[str], str] = {
+    frozenset("tl"): "┘",
+    frozenset("tr"): "└",
+    frozenset("bl"): "┐",
+    frozenset("br"): "┌",
+    frozenset("tb"): "│",
+    frozenset("lr"): "─",
+    frozenset("tlr"): "┴",
+    frozenset("blr"): "┬",
+    frozenset("tbl"): "┤",
+    frozenset("tbr"): "├",
+    frozenset("tblr"): "┼",
+}
+
 # Math stuff
 INFINITY = float("inf")

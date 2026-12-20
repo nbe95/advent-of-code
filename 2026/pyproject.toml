@@ -3,7 +3,7 @@ name = "advent-of-code-2026"
 authors = [
     {name = "Niklas Bettgen",email = "niklas@bettgen.de"},
 ]
-dependencies = ["networkx>=3.6.1", "numpy>=2.4.6"]
+dependencies = ["networkx>=3.6.1", "numpy>=2.4.6", "types-networkx>=3.7.0.20261221"]
 requires-python = "==3.11.*"
 readme = "README.md"
 license = {text = "MIT"}
@@ -17,6 +17,7 @@ dev = [
     "pylint>=4.1.5",
     "flake8>=7.5.0",
     "Flake8-pyproject>=1.2.4",
+    "mypy>=2.5.0",
 ]
 
 [tool.pdm]
@@ -29,6 +30,7 @@ format.composite = [
 ]
 lint.composite = [
     "flake8 ./{args}",
+    "mypy ./{args}",
     "pylint ./{args}"
 ]
 
@@ -43,9 +45,13 @@ env = { PYTHONPATH = "." }
 [tool.black]
 line-length = 100
 
+[tool.mypy]
+explicit_package_bases = true
+mypy_path = "."
+
 [tool.flake8]
 max-line-length = 100
-extend-ignore = "E203"
+extend-ignore = "E203,E741"
 exclude = ".venv,__pycache__,.pytest_cache"
 
 [tool.pylint.messages_control]
@@ -57,7 +63,8 @@ disable = [
     "invalid-name",
     "import-error",
     "cell-var-from-loop",
-    "redefined-outer-name"
+    "redefined-outer-name",
+    "too-many-locals"
 ]
 ignore-paths = '.venv/'
 

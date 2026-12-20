@@ -75,14 +75,44 @@ xxxxx
 
 Room "y":
 
-xxxxx
-xxxxx
+xrylx
+yxTxy
 yyyyy
-xxxxx
-xxxxx
+yxTxy
+xrylx
 
 #####
 #...#
 ..#..
 #####
 #####
+
+
+Room "l":
+
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+
+##..#
+##..#
+....#
+....#
+#####
+
+
+Room "r":
+
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+
+#####
+#....
+#....
+#..##
+#..##

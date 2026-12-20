@@ -1,0 +1,13 @@
+Room "l":
+
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+xxxxx
+
+##..#
+##..#
+....#
+....#
+#####

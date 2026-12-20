@@ -7,6 +7,6 @@ Each day's individual puzzle input needs to be placed as `ìnput.txt` file insid
 ## pdm scripts
 
 - `pdm day nn`: Run script for day _n_.
-- `pdm test [nn]`: Run all unit tests or those for day _n_.
-- `pdm format [nn]`: Format entire code or the code for day _n_.
-- `pdm lint [nn]`: Run all linters and code checkers or those for day _n_.
+- `pdm lint nn`: Run linters and code checkers for day _n_.
+- `pdm test [nn]`: Run unit tests.
+- `pdm format [nn]`: Format code.
