@@ -1,6 +1,10 @@
 {
   "folders": [
     {
+      "path": "2024",
+      "name": "AoC 2024"
+    },
+    {
       "path": "2025",
       "name": "AoC 2025"
     },
