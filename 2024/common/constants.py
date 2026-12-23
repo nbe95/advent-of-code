@@ -8,6 +8,13 @@ DIRECTIONS: dict[str, tuple[int, int]] = {
     "l": (-1, 0)
 }
 
+DIAGONALS: dict[str, tuple[int, int]] = {
+    "tr": (1, -1),
+    "br": (1, 1),
+    "bl": (-1, 1),
+    "tl": (-1, -1)
+}
+
 OPPOSING_DIRECTIONS: dict[str, str] = {
     "t": "b",
     "r": "l",
