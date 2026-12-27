@@ -17,11 +17,13 @@ def find_plain(grid: Grid[str], target: str = "XMAS") -> int:
 def find_xmas(grid: Grid[str]) -> int:
     occurrences: int = 0
 
+    # Order of diagonals matters!
+    diagonals: list[tuple[int, int]] = [DIAGONALS[d] for d in ("tr", "br", "bl", "tl")]
+
     # Fetch every "A" and check surroundings
     for middle in grid.find_all("A"):
         neighbors_str: str = "".join(
-            grid.get(middle[0] + direction[0], middle[1] + direction[1]) or ""
-            for direction in DIAGONALS.values()
+            grid.get(*add_xy(middle, direction)) or "" for direction in diagonals
         )
 
         # Check neighbor cells: We need exactly 2xM and 2xS
