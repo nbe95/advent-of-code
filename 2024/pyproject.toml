@@ -64,7 +64,8 @@ disable = [
     "import-error",
     "cell-var-from-loop",
     "redefined-outer-name",
-    "too-many-locals"
+    "too-many-locals",
+    "redefined-builtin"
 ]
 ignore-paths = '.venv/'
 

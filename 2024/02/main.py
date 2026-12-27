@@ -1,13 +1,13 @@
 """Advent of Code - 2024-12-02"""
 
-import sys
-
 from report import Report
 
+from common.aoc import AocInput
 
-def main() -> int:
-    with open(sys.path[0] + "/input.txt", "r") as handle:
-        reports: list[Report] = [Report.from_str(line) for line in handle.readlines()]
+
+def main() -> None:
+    with AocInput() as input:
+        reports: list[Report] = [Report.from_str(line) for line in input.readlines()]
         print(f"Read {len(reports)} reports.")
 
         safe: int = sum(1 for r in reports if r.is_safe)
@@ -16,8 +16,6 @@ def main() -> int:
         with_exception: int = sum(1 for r in reports if r.is_safe_with_exception)
         print(f"{with_exception} of them are safe allowing one exception.")
 
-    return 0
-
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
