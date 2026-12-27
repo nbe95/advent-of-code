@@ -1,6 +1,6 @@
 """Advent of Code - 2024-12-09"""
 
-from disk_map import calc_checksum, expand_disk_map, move_upfront
+from disk_map import calc_checksum, expand_disk_map, move_upfront, move_upfront_whole_files
 
 from common import AocInput
 
@@ -14,10 +14,12 @@ def main() -> None:
         print(f"Expanded disk map contains {len(expanded)} entries.")
 
         moved: list[str] = move_upfront(expanded)
-        print(f"Moved disk map contains {len(moved)} entries.")
-
         checksum: int = calc_checksum(moved)
         print(f"Checksum of moved disk map is {checksum}.")
+
+        moved = move_upfront_whole_files(expanded)
+        checksum = calc_checksum(moved)
+        print(f"Checksum of moved disk map with whole files only is {checksum}.")
 
 
 if __name__ == "__main__":
