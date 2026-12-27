@@ -2,7 +2,7 @@
 
 from report import Report
 
-from common.aoc import AocInput
+from common import AocInput
 
 
 def main() -> None:

@@ -1,5 +1,4 @@
-from common.constants import DIAGONALS, DIRECTIONS
-from common.grid import Grid
+from common import DIAGONALS, DIRECTIONS, Grid, add_xy
 
 
 def find_plain(grid: Grid[str], target: str = "XMAS") -> int:

@@ -2,7 +2,7 @@
 
 from lists import calc_distance_apart, calc_similarity_score, parse_input
 
-from common.aoc import AocInput
+from common import AocInput
 
 
 def main() -> None:

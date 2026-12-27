@@ -2,11 +2,11 @@
 
 from mul import filter_conditionals, multiply
 
-from common.aoc import AocInput
+from common import AocInput
 
 
 def main() -> None:
-    with AocInput() as input():
+    with AocInput() as input:
         memory: str = input.read()
         print(f"Loaded {len(memory)} chars of memory.")
 

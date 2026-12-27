@@ -2,8 +2,7 @@
 
 from xmas import find_plain, find_xmas
 
-from common.aoc import AocInput
-from common.grid import Grid
+from common import AocInput, Grid
 
 
 def main() -> None:
