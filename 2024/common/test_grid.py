@@ -30,6 +30,14 @@ def test_str_roundtrip() -> None:
     assert str(Grid.from_str(text)) == text
 
 
+def test_can_copy_grid() -> None:
+    g: Grid[str] = Grid.from_str("abc")
+    h: Grid[str] = g.copy()
+    g.set(0, 0, "X")
+    assert g[0, 0] == "X"
+    assert h[0, 0] == "a"
+
+
 def test_width_and_height(grid: Grid[str]) -> None:
     assert grid.width == 3
     assert grid.height == 2

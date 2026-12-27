@@ -13,7 +13,7 @@ class Grid(Generic[T]):
     """
 
     def __init__(self, rows: list[list[T]]) -> None:
-        self._grid = rows
+        self._grid: list[list[T]] = rows
 
     @classmethod
     def from_str(cls, text: str, parse: Callable[[str], T] = cast(Callable[[str], T], str)) -> Self:
@@ -21,6 +21,9 @@ class Grid(Generic[T]):
 
     def __str__(self) -> str:
         return "\n".join("".join(str(value) for value in row) for row in self._grid)
+
+    def copy(self) -> Self:
+        return type(self)([row[:] for row in self._grid])
 
     @property
     def width(self) -> int:
