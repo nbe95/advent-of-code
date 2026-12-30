@@ -32,7 +32,7 @@ def count_guard_positions(grid: Grid[str]) -> int:
 
 def count_possible_obstacles(grid: Grid[str]) -> int:
     total: int = 0
-    for x, y in grid.find_all("."):
+    for x, y in grid.find_iter("."):
         grid_with_obstacle: Grid[str] = grid.copy()
         grid_with_obstacle.set(x, y, "#")
         if count_guard_positions(grid_with_obstacle) < 0:

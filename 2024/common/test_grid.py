@@ -112,7 +112,17 @@ def test_find_returns_none_when_missing(grid: Grid[str]) -> None:
 
 def test_find_all() -> None:
     g: Grid[str] = Grid([["a", "x"], ["x", "x"]])
-    assert list(g.find_all("x")) == [(1, 0), (0, 1), (1, 1)]
+    assert g.find_all("x") == [(1, 0), (0, 1), (1, 1)]
+
+
+def test_find_all_no_match() -> None:
+    g: Grid[str] = Grid([["a", "b"], ["c", "d"]])
+    assert not g.find_all("x")
+
+
+def test_find_iter_matches_find_all() -> None:
+    g: Grid[str] = Grid([["a", "x"], ["x", "x"]])
+    assert list(g.find_iter("x")) == g.find_all("x")
 
 
 def test_flip_horizontal(grid: Grid[str]) -> None:

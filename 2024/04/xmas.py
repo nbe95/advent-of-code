@@ -3,7 +3,7 @@ from common import DIAGONALS, DIRECTIONS, Grid, add_xy
 
 def find_plain(grid: Grid[str], target: str = "XMAS") -> int:
     occurrences: int = 0
-    for start in grid.find_all(target[0]):
+    for start in grid.find_iter(target[0]):
         for direction in (DIRECTIONS | DIAGONALS).values():
             positions: list[tuple[int, int]] = [
                 (start[0] + direction[0] * l, start[1] + direction[1] * l)
@@ -21,7 +21,7 @@ def find_xmas(grid: Grid[str]) -> int:
     diagonals: list[tuple[int, int]] = [DIAGONALS[d] for d in ("tr", "br", "bl", "tl")]
 
     # Fetch every "A" and check surroundings
-    for middle in grid.find_all("A"):
+    for middle in grid.find_iter("A"):
         neighbors_str: str = "".join(
             grid.get(*add_xy(middle, direction)) or "" for direction in diagonals
         )
