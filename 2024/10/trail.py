@@ -1,4 +1,6 @@
-from common import DIRECTIONS, Grid, add_xy
+from common.constants import DIRECTIONS
+from common.coordinates import add_xy
+from common.grid import Grid
 
 
 class HikingTrail(Grid[int]):

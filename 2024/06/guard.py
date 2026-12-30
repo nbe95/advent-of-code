@@ -1,4 +1,6 @@
-from common import DIRECTIONS, Grid, add_xy
+from common.constants import DIRECTIONS
+from common.coordinates import add_xy
+from common.grid import Grid
 
 
 def count_guard_positions(grid: Grid[str]) -> int:

@@ -1,7 +1,7 @@
 import pytest
 from xmas import find_plain, find_xmas
 
-from common import Grid
+from common.grid import Grid
 
 
 @pytest.fixture

@@ -2,7 +2,8 @@
 
 from guard import count_guard_positions, count_possible_obstacles
 
-from common import AocInput, Grid
+from common import AocInput
+from common.grid import Grid
 
 
 def main() -> None:

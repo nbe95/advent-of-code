@@ -1,5 +1,5 @@
-from common import Grid
 from common.coordinates import add_xy, sub_xy
+from common.grid import Grid
 
 
 class AntennaGrid(Grid[str]):

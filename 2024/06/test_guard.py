@@ -1,7 +1,7 @@
 import pytest
 from guard import count_guard_positions, count_possible_obstacles
 
-from common import Grid
+from common.grid import Grid
 
 
 @pytest.fixture
